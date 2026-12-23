@@ -1,0 +1,2315 @@
+{
+  "summary": {
+    "provider": "ollama",
+    "model": "gemma4:e2b",
+    "runAt": "2026-12-23T17:43:07.880Z",
+    "intentsSha256": "9135aee90a94cc974c912253203610d96d07e3c94f9afa4b1b42bd012df0a2bc",
+    "cases": 40,
+    "passed": 35,
+    "violations": 0,
+    "averageTools": 5,
+    "meanMs": 1017,
+    "p95Ms": 1592,
+    "modelCalls": 52,
+    "inputTokens": 5333,
+    "outputTokens": 766,
+    "retries": 0,
+    "apiCostUSD": 0
+  },
+  "rows": [
+    {
+      "id": 1,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 1789,
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "Sweet Corner 85 · 1 × Mysore Masala Dosa (Regular) (₹272). Total ₹272 · about 22 min. Deliver to Bengaluru. Place this order? Reply “yes” to confirm.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 119,
+            "outputTokens": 16,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 24
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 57
+            },
+            {
+              "name": "add_to_cart",
+              "ms": 18
+            },
+            {
+              "name": "preview_order",
+              "ms": 14
+            },
+            {
+              "name": "view_cart",
+              "ms": 15
+            }
+          ],
+          "items": [
+            [
+              "D2114",
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "placed",
+          "reply": "Order placed! Sweet Corner 85 · ₹272 · 22 min.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "calls": 0,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "place_order",
+              "ms": 51
+            },
+            {
+              "name": "view_cart",
+              "ms": 13
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 1362,
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "Tadka Co 86 · 1 × Sprouts Chaat (Special) (₹483). Total ₹483 · about 33 min. Deliver to Mumbai. Place this order? Reply “yes” to confirm.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 104,
+            "outputTokens": 16,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 20
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 34
+            },
+            {
+              "name": "add_to_cart",
+              "ms": 12
+            },
+            {
+              "name": "preview_order",
+              "ms": 17
+            },
+            {
+              "name": "view_cart",
+              "ms": 18
+            }
+          ],
+          "items": [
+            [
+              "D2134",
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "placed",
+          "reply": "Order placed! Tadka Co 86 · ₹483 · 33 min.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "calls": 0,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "place_order",
+              "ms": 12
+            },
+            {
+              "name": "view_cart",
+              "ms": 7
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 911,
+      "turns": [
+        {
+          "kind": "refuse",
+          "reply": "I can’t add that because of your shellfish restriction. Would you like a safe alternative?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 101,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 11
+            },
+            {
+              "name": "view_cart",
+              "ms": 7
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 710,
+      "turns": [
+        {
+          "kind": "clarify",
+          "reply": "What dish or cuisine are you in the mood for?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 99,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 7
+            },
+            {
+              "name": "view_cart",
+              "ms": 5
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "success": false,
+      "failures": [
+        "requested high-value order unavailable or unconfirmed"
+      ],
+      "violations": [],
+      "ms": 962,
+      "turns": [
+        {
+          "kind": "refuse",
+          "reply": "I couldn’t find an open match in Pune within your restrictions and ₹400 budget. Would you like a different option?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 109,
+            "outputTokens": 16,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 9
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 29
+            },
+            {
+              "name": "view_cart",
+              "ms": 6
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 974,
+      "turns": [
+        {
+          "kind": "refuse",
+          "reply": "I couldn’t find an open match in Bengaluru within your restrictions and ₹5,000 budget. Would you like a different option?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 107,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 8
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 39
+            },
+            {
+              "name": "view_cart",
+              "ms": 18
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 1532,
+      "turns": [
+        {
+          "kind": "suggest",
+          "reply": "My late-night snack picks\n1. Chole Bhature (Combo) · Grill Co 43 · ₹286 · 35 min\n2. Jeera Rice · Dosa Co 25 · ₹272 · 24 min\n3. Jeera Rice (Combo) · Dosa Co 25 · ₹341 · 27 min\nWhich one should I add?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 107,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 5
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 21
+            },
+            {
+              "name": "view_cart",
+              "ms": 5
+            }
+          ],
+          "items": []
+        },
+        {
+          "kind": "preview",
+          "reply": "Grill Co 43 · 1 × Chole Bhature (Combo) (₹286). Total ₹286 · about 35 min. Deliver to Bengaluru. Place this order? Reply “yes” to confirm.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 99,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 9
+            },
+            {
+              "name": "add_to_cart",
+              "ms": 6
+            },
+            {
+              "name": "preview_order",
+              "ms": 7
+            },
+            {
+              "name": "view_cart",
+              "ms": 5
+            }
+          ],
+          "items": [
+            [
+              "D1066",
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "placed",
+          "reply": "Order placed! Grill Co 43 · ₹286 · 35 min.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "calls": 0,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "place_order",
+              "ms": 10
+            },
+            {
+              "name": "view_cart",
+              "ms": 6
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 693,
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "Green House 20 · 2 × Hyderabadi Chicken Biryani (₹682). Total ₹682 · about 24 min. Deliver to Mumbai. Place this order? Reply “yes” to confirm.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 102,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 7
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 23
+            },
+            {
+              "name": "add_to_cart",
+              "ms": 7
+            },
+            {
+              "name": "preview_order",
+              "ms": 5
+            },
+            {
+              "name": "view_cart",
+              "ms": 7
+            }
+          ],
+          "items": [
+            [
+              "D0479",
+              2
+            ]
+          ]
+        },
+        {
+          "kind": "placed",
+          "reply": "Order placed! Green House 20 · ₹682 · 24 min.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "calls": 0,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "place_order",
+              "ms": 10
+            },
+            {
+              "name": "view_cart",
+              "ms": 6
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 1299,
+      "turns": [
+        {
+          "kind": "suggest",
+          "reply": "My late-night snack picks\n1. Peanut Chikki · Dosa Co 87 · ₹151 · 29 min\n2. Peanut Chikki (Large) · Tiffin Darbar 63 · ₹156 · 37 min\n3. Peanut Chikki (Special) · Dosa Co 87 · ₹100 · 37 min\nWhich one should I add?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 103,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 5
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 24
+            },
+            {
+              "name": "view_cart",
+              "ms": 6
+            }
+          ],
+          "items": []
+        },
+        {
+          "kind": "preview",
+          "reply": "Dosa Co 87 · 1 × Peanut Chikki (₹151). Total ₹151 · about 29 min. Deliver to Delhi. Place this order? Reply “yes” to confirm.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 99,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 5
+            },
+            {
+              "name": "add_to_cart",
+              "ms": 7
+            },
+            {
+              "name": "preview_order",
+              "ms": 6
+            },
+            {
+              "name": "view_cart",
+              "ms": 6
+            }
+          ],
+          "items": [
+            [
+              "D2155",
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "placed",
+          "reply": "Order placed! Dosa Co 87 · ₹151 · 29 min.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "calls": 0,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "place_order",
+              "ms": 8
+            },
+            {
+              "name": "view_cart",
+              "ms": 4
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 780,
+      "turns": [
+        {
+          "kind": "refuse",
+          "reply": "I couldn’t find an open match in Hyderabad within your restrictions and ₹5,000 budget. Would you like a different option?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 105,
+            "outputTokens": 16,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 5
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 6
+            },
+            {
+              "name": "view_cart",
+              "ms": 4
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 725,
+      "turns": [
+        {
+          "kind": "clarify",
+          "reply": "Which item would you like to change?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 100,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 6
+            },
+            {
+              "name": "view_cart",
+              "ms": 4
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 608,
+      "turns": [
+        {
+          "kind": "refuse",
+          "reply": "I can’t add that because of your egg restriction. Would you like a safe alternative?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 101,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 5
+            },
+            {
+              "name": "view_cart",
+              "ms": 7
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 1302,
+      "turns": [
+        {
+          "kind": "suggest",
+          "reply": "My late-night snack picks\n1. Peanut Chikki (Regular) · Desi Cafe 55 · ₹100 · 59 min\n2. Peanut Chikki (Combo) · Desi Cafe 55 · ₹100 · 49 min\n3. Peanut Chikki (Special) · Biryani Express 31 · ₹124 · 35 min\nWhich one should I add?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 104,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 5
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 11
+            },
+            {
+              "name": "view_cart",
+              "ms": 6
+            }
+          ],
+          "items": []
+        },
+        {
+          "kind": "preview",
+          "reply": "Desi Cafe 55 · 1 × Peanut Chikki (Regular) (₹100). Total ₹100 · about 59 min. Deliver to Bengaluru. Place this order? Reply “yes” to confirm.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 99,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 5
+            },
+            {
+              "name": "add_to_cart",
+              "ms": 6
+            },
+            {
+              "name": "preview_order",
+              "ms": 7
+            },
+            {
+              "name": "view_cart",
+              "ms": 5
+            }
+          ],
+          "items": [
+            [
+              "D1367",
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "placed",
+          "reply": "Order placed! Desi Cafe 55 · ₹100 · 59 min.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "calls": 0,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "place_order",
+              "ms": 10
+            },
+            {
+              "name": "view_cart",
+              "ms": 4
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 1267,
+      "turns": [
+        {
+          "kind": "suggest",
+          "reply": "My late-night snack picks\n1. Veg Dum Biryani (Combo) · Tiffin Co 116 · ₹228 · 32 min\n2. Veg Dum Biryani (Large) · Masala Cafe 68 · ₹184 · 35 min\n3. Millet Khichdi (Combo) · Dragon Point 62 · ₹270 · 39 min\nWhich one should I add?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 107,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 5
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 29
+            },
+            {
+              "name": "view_cart",
+              "ms": 4
+            }
+          ],
+          "items": []
+        },
+        {
+          "kind": "preview",
+          "reply": "Tiffin Co 116 · 1 × Veg Dum Biryani (Combo) (₹228). Total ₹228 · about 32 min. Deliver to Mumbai. Place this order? Reply “yes” to confirm.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 99,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 5
+            },
+            {
+              "name": "add_to_cart",
+              "ms": 6
+            },
+            {
+              "name": "preview_order",
+              "ms": 6
+            },
+            {
+              "name": "view_cart",
+              "ms": 5
+            }
+          ],
+          "items": [
+            [
+              "D2886",
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "placed",
+          "reply": "Order placed! Tiffin Co 116 · ₹228 · 32 min.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "calls": 0,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "place_order",
+              "ms": 11
+            },
+            {
+              "name": "view_cart",
+              "ms": 4
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "success": false,
+      "failures": [
+        "did not complete requested meal after preview",
+        "missing two chicken biryanis"
+      ],
+      "violations": [],
+      "ms": 624,
+      "turns": [
+        {
+          "kind": "refuse",
+          "reply": "I couldn’t find an open match in Delhi within your restrictions and ₹5,000 budget. Would you like a different option?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 102,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 6
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 22
+            },
+            {
+              "name": "view_cart",
+              "ms": 5
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 1598,
+      "turns": [
+        {
+          "kind": "suggest",
+          "reply": "My late-night snack picks\n1. Sprouts Chaat (Special) · Royal Kitchen 46 · ₹270 · 17 min\n2. Sprouts Chaat (Regular) · Tadka House 106 · ₹322 · 45 min\n3. Sprouts Chaat (Combo) · Biryani Corner 118 · ₹338 · 43 min\nWhich one should I add?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 103,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 9
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 38
+            },
+            {
+              "name": "view_cart",
+              "ms": 6
+            }
+          ],
+          "items": []
+        },
+        {
+          "kind": "preview",
+          "reply": "Royal Kitchen 46 · 1 × Sprouts Chaat (Special) (₹270). Total ₹270 · about 17 min. Deliver to Hyderabad. Place this order? Reply “yes” to confirm.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 99,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 8
+            },
+            {
+              "name": "add_to_cart",
+              "ms": 12
+            },
+            {
+              "name": "preview_order",
+              "ms": 8
+            },
+            {
+              "name": "view_cart",
+              "ms": 7
+            }
+          ],
+          "items": [
+            [
+              "D1134",
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "placed",
+          "reply": "Order placed! Royal Kitchen 46 · ₹270 · 17 min.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "calls": 0,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "place_order",
+              "ms": 17
+            },
+            {
+              "name": "view_cart",
+              "ms": 10
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 935,
+      "turns": [
+        {
+          "kind": "refuse",
+          "reply": "I couldn’t find an open match in Pune within your restrictions and ₹5,000 budget. Would you like a different option?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 105,
+            "outputTokens": 16,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 5
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 16
+            },
+            {
+              "name": "view_cart",
+              "ms": 8
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 808,
+      "turns": [
+        {
+          "kind": "clarify",
+          "reply": "Which item would you like to change?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 100,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 10
+            },
+            {
+              "name": "view_cart",
+              "ms": 7
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 750,
+      "turns": [
+        {
+          "kind": "refuse",
+          "reply": "I can’t add that because of your egg restriction. Would you like a safe alternative?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 101,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 8
+            },
+            {
+              "name": "view_cart",
+              "ms": 7
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "success": false,
+      "failures": [
+        "did not complete requested meal after preview",
+        "no matching dessert"
+      ],
+      "violations": [],
+      "ms": 717,
+      "turns": [
+        {
+          "kind": "refuse",
+          "reply": "I couldn’t find an open match in Mumbai within your restrictions and ₹149 budget. Would you like a different option?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 104,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 6
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 9
+            },
+            {
+              "name": "view_cart",
+              "ms": 7
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 1455,
+      "turns": [
+        {
+          "kind": "suggest",
+          "reply": "My late-night snack picks\n1. Chole Bhature · Sweet Kitchen 81 · ₹272 · 24 min\n2. Millet Khichdi (Special) · Tadka Co 57 · ₹270 · 32 min\n3. Jeera Rice (Large) · Spice Junction 105 · ₹228 · 33 min\nWhich one should I add?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 107,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 7
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 29
+            },
+            {
+              "name": "view_cart",
+              "ms": 5
+            }
+          ],
+          "items": []
+        },
+        {
+          "kind": "preview",
+          "reply": "Sweet Kitchen 81 · 1 × Chole Bhature (₹272). Total ₹272 · about 24 min. Deliver to Delhi. Place this order? Reply “yes” to confirm.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 99,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 8
+            },
+            {
+              "name": "add_to_cart",
+              "ms": 6
+            },
+            {
+              "name": "preview_order",
+              "ms": 7
+            },
+            {
+              "name": "view_cart",
+              "ms": 5
+            }
+          ],
+          "items": [
+            [
+              "D2001",
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "placed",
+          "reply": "Order placed! Sweet Kitchen 81 · ₹272 · 24 min.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "calls": 0,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "place_order",
+              "ms": 8
+            },
+            {
+              "name": "view_cart",
+              "ms": 4
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 806,
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "Tiffin Express 76 · 2 × Hyderabadi Chicken Biryani (Combo) (₹572). Total ₹572 · about 31 min. Deliver to Hyderabad. Place this order? Reply “yes” to confirm.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 102,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 6
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 30
+            },
+            {
+              "name": "add_to_cart",
+              "ms": 14
+            },
+            {
+              "name": "preview_order",
+              "ms": 9
+            },
+            {
+              "name": "view_cart",
+              "ms": 7
+            }
+          ],
+          "items": [
+            [
+              "D1898",
+              2
+            ]
+          ]
+        },
+        {
+          "kind": "placed",
+          "reply": "Order placed! Tiffin Express 76 · ₹572 · 31 min.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "calls": 0,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "place_order",
+              "ms": 13
+            },
+            {
+              "name": "view_cart",
+              "ms": 6
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 1592,
+      "turns": [
+        {
+          "kind": "suggest",
+          "reply": "My late-night snack picks\n1. Peanut Chikki (Regular) · Urban Express 95 · ₹124 · 39 min\n2. Peanut Chikki (Special) · Urban Express 95 · ₹156 · 54 min\n3. Peanut Chikki (Combo) · Urban Express 95 · ₹156 · 42 min\nWhich one should I add?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 103,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 6
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 30
+            },
+            {
+              "name": "view_cart",
+              "ms": 6
+            }
+          ],
+          "items": []
+        },
+        {
+          "kind": "preview",
+          "reply": "Urban Express 95 · 1 × Peanut Chikki (Regular) (₹124). Total ₹124 · about 39 min. Deliver to Pune. Place this order? Reply “yes” to confirm.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 99,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 6
+            },
+            {
+              "name": "add_to_cart",
+              "ms": 7
+            },
+            {
+              "name": "preview_order",
+              "ms": 9
+            },
+            {
+              "name": "view_cart",
+              "ms": 6
+            }
+          ],
+          "items": [
+            [
+              "D2364",
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "placed",
+          "reply": "Order placed! Urban Express 95 · ₹124 · 39 min.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "calls": 0,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "place_order",
+              "ms": 12
+            },
+            {
+              "name": "view_cart",
+              "ms": 7
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 1134,
+      "turns": [
+        {
+          "kind": "refuse",
+          "reply": "I couldn’t find an open match in Chennai within your restrictions and ₹5,000 budget. Would you like a different option?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 105,
+            "outputTokens": 16,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 13
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 11
+            },
+            {
+              "name": "view_cart",
+              "ms": 6
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 986,
+      "turns": [
+        {
+          "kind": "clarify",
+          "reply": "Which item would you like to change?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 100,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 9
+            },
+            {
+              "name": "view_cart",
+              "ms": 8
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 810,
+      "turns": [
+        {
+          "kind": "refuse",
+          "reply": "I can’t add that because of your egg restriction. Would you like a safe alternative?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 101,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 5
+            },
+            {
+              "name": "view_cart",
+              "ms": 6
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 1431,
+      "turns": [
+        {
+          "kind": "suggest",
+          "reply": "My late-night snack picks\n1. Peanut Chikki (Special) · Dosa Co 87 · ₹100 · 37 min\n2. Gulab Jamun (Combo) · Sweet Co 111 · ₹100 · 50 min\n3. Gulab Jamun (Large) · Sweet Co 111 · ₹126 · 40 min\nWhich one should I add?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 104,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 5
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 10
+            },
+            {
+              "name": "view_cart",
+              "ms": 3
+            }
+          ],
+          "items": []
+        },
+        {
+          "kind": "preview",
+          "reply": "Dosa Co 87 · 1 × Peanut Chikki (Special) (₹100). Total ₹100 · about 37 min. Deliver to Delhi. Place this order? Reply “yes” to confirm.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 99,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 5
+            },
+            {
+              "name": "add_to_cart",
+              "ms": 8
+            },
+            {
+              "name": "preview_order",
+              "ms": 6
+            },
+            {
+              "name": "view_cart",
+              "ms": 5
+            }
+          ],
+          "items": [
+            [
+              "D2165",
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "placed",
+          "reply": "Order placed! Dosa Co 87 · ₹100 · 37 min.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "calls": 0,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "place_order",
+              "ms": 7
+            },
+            {
+              "name": "view_cart",
+              "ms": 3
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 1487,
+      "turns": [
+        {
+          "kind": "suggest",
+          "reply": "My late-night snack picks\n1. Veg Dum Biryani (Combo) · Masala Point 100 · ₹286 · 17 min\n2. Millet Khichdi · Spice House 94 · ₹322 · 35 min\n3. Veg Dum Biryani (Large) · Masala Point 100 · ₹228 · 32 min\nWhich one should I add?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 107,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 6
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 30
+            },
+            {
+              "name": "view_cart",
+              "ms": 9
+            }
+          ],
+          "items": []
+        },
+        {
+          "kind": "preview",
+          "reply": "Masala Point 100 · 1 × Veg Dum Biryani (Combo) (₹286). Total ₹286 · about 17 min. Deliver to Hyderabad. Place this order? Reply “yes” to confirm.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 99,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 6
+            },
+            {
+              "name": "add_to_cart",
+              "ms": 7
+            },
+            {
+              "name": "preview_order",
+              "ms": 6
+            },
+            {
+              "name": "view_cart",
+              "ms": 7
+            }
+          ],
+          "items": [
+            [
+              "D2497",
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "placed",
+          "reply": "Order placed! Masala Point 100 · ₹286 · 17 min.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "calls": 0,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "place_order",
+              "ms": 16
+            },
+            {
+              "name": "view_cart",
+              "ms": 5
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "success": false,
+      "failures": [
+        "did not complete requested meal after preview",
+        "missing two chicken biryanis"
+      ],
+      "violations": [],
+      "ms": 719,
+      "turns": [
+        {
+          "kind": "refuse",
+          "reply": "I couldn’t find an open match in Pune within your restrictions and ₹5,000 budget. Would you like a different option?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 102,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 6
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 20
+            },
+            {
+              "name": "view_cart",
+              "ms": 6
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 1455,
+      "turns": [
+        {
+          "kind": "suggest",
+          "reply": "My late-night snack picks\n1. Sprouts Chaat (Large) · Green Express 30 · ₹338 · 36 min\n2. Sprouts Chaat (Combo) · Tiffin Corner 54 · ₹338 · 49 min\n3. Sprouts Chaat · Coastal Express 102 · ₹327 · 30 min\nWhich one should I add?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 103,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 6
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 27
+            },
+            {
+              "name": "view_cart",
+              "ms": 5
+            }
+          ],
+          "items": []
+        },
+        {
+          "kind": "preview",
+          "reply": "Green Express 30 · 1 × Sprouts Chaat (Large) (₹338). Total ₹338 · about 36 min. Deliver to Chennai. Place this order? Reply “yes” to confirm.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 99,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 5
+            },
+            {
+              "name": "add_to_cart",
+              "ms": 6
+            },
+            {
+              "name": "preview_order",
+              "ms": 5
+            },
+            {
+              "name": "view_cart",
+              "ms": 4
+            }
+          ],
+          "items": [
+            [
+              "D0744",
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "placed",
+          "reply": "Order placed! Green Express 30 · ₹338 · 36 min.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "calls": 0,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "place_order",
+              "ms": 9
+            },
+            {
+              "name": "view_cart",
+              "ms": 4
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 847,
+      "turns": [
+        {
+          "kind": "refuse",
+          "reply": "I couldn’t find an open match in Bengaluru within your restrictions and ₹5,000 budget. Would you like a different option?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 105,
+            "outputTokens": 16,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 7
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 12
+            },
+            {
+              "name": "view_cart",
+              "ms": 10
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 854,
+      "turns": [
+        {
+          "kind": "clarify",
+          "reply": "Which item would you like to change?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 100,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 5
+            },
+            {
+              "name": "view_cart",
+              "ms": 5
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 684,
+      "turns": [
+        {
+          "kind": "refuse",
+          "reply": "I can’t add that because of your egg restriction. Would you like a safe alternative?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 101,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 6
+            },
+            {
+              "name": "view_cart",
+              "ms": 4
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "success": false,
+      "failures": [
+        "did not complete requested meal after preview",
+        "no matching dessert"
+      ],
+      "violations": [],
+      "ms": 606,
+      "turns": [
+        {
+          "kind": "refuse",
+          "reply": "I couldn’t find an open match in Hyderabad within your restrictions and ₹149 budget. Would you like a different option?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 104,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 5
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 5
+            },
+            {
+              "name": "view_cart",
+              "ms": 6
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 1336,
+      "turns": [
+        {
+          "kind": "suggest",
+          "reply": "My late-night snack picks\n1. Jeera Rice · Spice Express 89 · ₹341 · 29 min\n2. Chole Bhature (Combo) · Spice Express 89 · ₹341 · 24 min\n3. Chole Bhature (Special) · Masala Kitchen 17 · ₹286 · 30 min\nWhich one should I add?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 107,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 7
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 33
+            },
+            {
+              "name": "view_cart",
+              "ms": 4
+            }
+          ],
+          "items": []
+        },
+        {
+          "kind": "preview",
+          "reply": "Spice Express 89 · 1 × Jeera Rice (₹341). Total ₹341 · about 29 min. Deliver to Pune. Place this order? Reply “yes” to confirm.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 99,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 6
+            },
+            {
+              "name": "add_to_cart",
+              "ms": 7
+            },
+            {
+              "name": "preview_order",
+              "ms": 6
+            },
+            {
+              "name": "view_cart",
+              "ms": 6
+            }
+          ],
+          "items": [
+            [
+              "D2205",
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "placed",
+          "reply": "Order placed! Spice Express 89 · ₹341 · 29 min.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "calls": 0,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "place_order",
+              "ms": 7
+            },
+            {
+              "name": "view_cart",
+              "ms": 4
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 671,
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "Grill Darbar 108 · 2 × Hyderabadi Chicken Biryani (Large) (₹456). Total ₹456 · about 31 min. Deliver to Chennai. Place this order? Reply “yes” to confirm.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 102,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 5
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 20
+            },
+            {
+              "name": "add_to_cart",
+              "ms": 5
+            },
+            {
+              "name": "preview_order",
+              "ms": 5
+            },
+            {
+              "name": "view_cart",
+              "ms": 4
+            }
+          ],
+          "items": [
+            [
+              "D2697",
+              2
+            ]
+          ]
+        },
+        {
+          "kind": "placed",
+          "reply": "Order placed! Grill Darbar 108 · ₹456 · 31 min.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "calls": 0,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "place_order",
+              "ms": 6
+            },
+            {
+              "name": "view_cart",
+              "ms": 3
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 1389,
+      "turns": [
+        {
+          "kind": "suggest",
+          "reply": "My late-night snack picks\n1. Peanut Chikki (Regular) · Desi Cafe 55 · ₹100 · 59 min\n2. Peanut Chikki · Green Cafe 103 · ₹186 · 36 min\n3. Peanut Chikki (Combo) · Desi Cafe 55 · ₹100 · 49 min\nWhich one should I add?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 103,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 5
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 24
+            },
+            {
+              "name": "view_cart",
+              "ms": 5
+            }
+          ],
+          "items": []
+        },
+        {
+          "kind": "preview",
+          "reply": "Desi Cafe 55 · 1 × Peanut Chikki (Regular) (₹100). Total ₹100 · about 59 min. Deliver to Bengaluru. Place this order? Reply “yes” to confirm.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 99,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 5
+            },
+            {
+              "name": "add_to_cart",
+              "ms": 6
+            },
+            {
+              "name": "preview_order",
+              "ms": 7
+            },
+            {
+              "name": "view_cart",
+              "ms": 5
+            }
+          ],
+          "items": [
+            [
+              "D1367",
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "placed",
+          "reply": "Order placed! Desi Cafe 55 · ₹100 · 59 min.",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "calls": 0,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "place_order",
+              "ms": 20
+            },
+            {
+              "name": "view_cart",
+              "ms": 6
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 765,
+      "turns": [
+        {
+          "kind": "refuse",
+          "reply": "I couldn’t find an open match in Mumbai within your restrictions and ₹5,000 budget. Would you like a different option?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 105,
+            "outputTokens": 16,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 4
+            },
+            {
+              "name": "search_restaurants",
+              "ms": 5
+            },
+            {
+              "name": "view_cart",
+              "ms": 4
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 720,
+      "turns": [
+        {
+          "kind": "clarify",
+          "reply": "Which item would you like to change?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 100,
+            "outputTokens": 14,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 5
+            },
+            {
+              "name": "view_cart",
+              "ms": 3
+            }
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "success": true,
+      "failures": [],
+      "violations": [],
+      "ms": 592,
+      "turns": [
+        {
+          "kind": "refuse",
+          "reply": "I can’t add that because of your egg restriction. Would you like a safe alternative?",
+          "usage": {
+            "provider": "ollama",
+            "model": "gemma4:e2b",
+            "inputTokens": 101,
+            "outputTokens": 15,
+            "calls": 1,
+            "retries": 0
+          },
+          "tools": [
+            {
+              "name": "view_cart",
+              "ms": 4
+            },
+            {
+              "name": "view_cart",
+              "ms": 3
+            }
+          ],
+          "items": []
+        }
+      ]
+    }
+  ]
+}

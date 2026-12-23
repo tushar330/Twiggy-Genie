@@ -1,0 +1,63 @@
+{
+  "name": "twiggy-genie",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "concurrently -k \"npm run server\" \"npm run web\" ",
+    "server": "tsx packages/server/src/main.ts",
+    "web": "vite packages/web",
+    "start": "npm run server",
+    "db:migrate": "tsx --env-file-if-exists=.env packages/server/src/db.ts",
+    "dataset:seed": "tsx scripts/seed.ts",
+    "dataset:download": "tsx scripts/download.ts",
+    "test": "vitest run",
+    "test:mcp": "tsx tests/mcp.ts",
+    "test:e2e": "playwright test",
+    "eval": "tsx packages/evals/src/index.ts",
+    "build": "tsc --noEmit && vite build packages/web",
+    "typecheck": "tsc --noEmit",
+    "report": "tsx scripts/report.ts",
+    "mcp:smoke": "tsx scripts/client.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "fflate": "^0.8.4",
+    "helmet": "^9.0.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.16",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/supertest": "^7.2.1",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "prettier": "^3.10.3",
+    "supertest": "^7.3.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.9",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

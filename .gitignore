@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+data/*
+!data/.gitkeep
+*.db*
+*.sqlite*
+test-results/
+playwright-report/
+*.log
+.tmp/
+coverage/
+Twiggy-Genie.zip

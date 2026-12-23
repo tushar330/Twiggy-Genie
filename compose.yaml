@@ -1,0 +1,21 @@
+services:
+  twiggy:
+    build: .
+    ports:
+      - "127.0.0.1:${TWIGGY_PORT:-3000}:3000"
+    environment:
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      OLLAMA_BASE_URL: ${DOCKER_OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-gemma4:e2b}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-}
+      ORDER_STEP_MS: ${ORDER_STEP_MS:-30000}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - twiggy-db:/var/lib/twiggy
+    restart: unless-stopped
+volumes:
+  twiggy-db:

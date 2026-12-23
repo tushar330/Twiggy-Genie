@@ -1,0 +1,13 @@
+node_modules
+**/node_modules
+.git
+.env*
+**/*.db*
+**/dist
+data
+.tmp
+*.log
+test-results
+playwright-report
+reports
+Twiggy-Genie.zip
