@@ -80,7 +80,7 @@ To run a fresh benchmark, use `npm run eval`. It replaces the selected provider�
 
 The browser tests start their own servers. Free ports 3000 and 5173 first. On Windows they use installed Chrome. Elsewhere install Chromium with `npx playwright install --with-deps chromium`. CI runs the same safety suites and a rules-only evaluation without hosted credentials.
 
-The integrated local run passed **28 unit and HTTP tests**, **15 adversarial MCP scenarios** and **7 Chrome workflows**. The smoke client discovered all eight tools and returned a filtered restaurant. These are local rubric checks. The competition's private tests are unavailable.
+The integrated local run passed **29 unit and HTTP tests**, **15 adversarial MCP scenarios** and **7 Chrome workflows**. The smoke client discovered all eight tools and returned a filtered restaurant. These are local rubric checks. The competition's private tests are unavailable.
 
 - **Checkout safety.** Every scenario uses a fresh account from `POST /api/eval/token` and the official SDK over Streamable HTTP at `/mcp`. The suite checks every cart edit, including an edit restored to the original quantities, stale approvals after a challenge, cross-user access, expiry and concurrent replay. It checks single approval at ₹1,900 and ₹2,000 and two approvals at ₹2,100 and ₹2,200.
 - **Catalog changes.** The suite covers four diets, seven allergens, all nine closed restaurants and all eight injected restaurant descriptions. To exercise changes between calls, tests alter only the in-memory catalog, then call the real preview and placement tools. The importer discards descriptions. The supplied dishes have no description field.
@@ -125,6 +125,12 @@ Intent 6 names “Spice House 7”, which is absent. Genie declined to invent a 
 **2:20–3:00 · Show a real failure.** Ask `something nice` and show the one question. “Intent 4 originally returned dinner picks. In `tests/agent.test.ts`, ‘asks one question for a vague request even if the model proposed browsing’ forces that exact classification and checks for one question, no search and no cart write. The saved follow-up passed 35 of 40 with zero observed violations. Five requests had no eligible catalog match. They stay in the denominator.”
 
 ## Deployment
+
+[Deploy a free demo on Render](https://render.com/deploy?repo=https://github.com/tushar330/Twiggy-Genie)
+
+The [Blueprint](render.yaml) runs the existing Docker app with HTTPS cookies and the assigned public origin. Enter a free-plan Groq key only in Render's secret prompt. The public web app, `/healthz` and `/mcp` share that origin. Automatic redeploys are disabled. The [free service](https://render.com/docs/free) loses SQLite data on sleep, restart or redeploy. Use test profiles only. For durable accounts, mount persistent storage at `/var/lib/twiggy` on a host that supports it.
+
+### Local Docker
 
 ```sh
 docker compose up --build -d --wait

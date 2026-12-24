@@ -1,5 +1,5 @@
 import request from 'supertest'
-import { beforeAll, describe, it, expect } from 'vitest'
+import { beforeAll, describe, it, expect, vi } from 'vitest'
 import { createApp } from '../packages/server/src/app.js'
 import { db } from '../packages/server/src/db.js'
 import { seed } from '../packages/server/src/seed.js'
@@ -68,6 +68,32 @@ describe('HTTP account and session security', () => {
       .expect(200)
     expect(cart.body.items).toHaveLength(0)
     await request(app).post('/api/tools/constructor').set('Authorization', bearer).send({}).expect(404)
+  })
+  it('allows the managed HTTPS domain while rejecting other public origins', async () => {
+    vi.stubEnv('RENDER', 'true')
+    vi.stubEnv('RENDER_EXTERNAL_URL', 'https://twiggy-test.onrender.com')
+    vi.stubEnv('PUBLIC_ORIGIN', '')
+    try {
+      const hosted = createApp()
+      const target = request(hosted)
+      await target.get('/healthz').set('Host', 'twiggy-test.onrender.com').expect(200)
+      await target.get('/healthz').set('Host', 'wrong.example').expect(403)
+      await target
+        .post('/api/eval/token')
+        .set('Host', 'twiggy-test.onrender.com')
+        .set('Origin', 'https://twiggy-test.onrender.com')
+        .send(profile)
+        .expect(200)
+      await target
+        .post('/api/eval/token')
+        .set('Host', 'twiggy-test.onrender.com')
+        .set('Origin', 'https://wrong.example')
+        .send(profile)
+        .expect(403)
+      await target.get('/healthz').set('Host', '127.0.0.1:10000').expect(200)
+    } finally {
+      vi.unstubAllEnvs()
+    }
   })
   it('rejects unknown allergen labels, invalid coordinates and malicious origins', async () => {
     for (const patch of [

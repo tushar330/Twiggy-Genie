@@ -33,6 +33,11 @@ function sanitize(data: unknown) {
 export function createApp() {
   const app = express()
   const busy = new Set<string>()
+  // Only trust the hosting proxy when running behind its managed ingress.
+  const onRender = process.env.RENDER === 'true'
+  if (onRender) app.set('trust proxy', 1)
+  const publicUrl = process.env.PUBLIC_ORIGIN || (onRender && process.env.RENDER_EXTERNAL_URL)
+  const allowed = publicUrl ? new URL(publicUrl).origin : undefined
   app.disable('x-powered-by')
   app.use(
     helmet({
@@ -43,7 +48,6 @@ export function createApp() {
   app.use((req, res, next) => {
     if (/^\/(?:api\/|mcp\/?$)/i.test(req.path)) res.set('Cache-Control', 'no-store')
     const origin = req.get('origin')
-    const allowed = process.env.PUBLIC_ORIGIN
     if (
       origin &&
       origin !== allowed &&

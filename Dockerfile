@@ -20,5 +20,5 @@ COPY --from=build /app/data ./data
 RUN mkdir -p /var/lib/twiggy && chown node:node /var/lib/twiggy
 USER node
 EXPOSE 3000
-HEALTHCHECK --interval=20s --timeout=5s --start-period=15s CMD node -e "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1))"
+HEALTHCHECK --interval=20s --timeout=5s --start-period=15s CMD node -e "fetch('http://127.0.0.1:'+process.env.PORT+'/healthz').then(r=>process.exit(r.ok?0:1))"
 CMD ["node","--import","tsx","packages/server/src/main.ts"]
