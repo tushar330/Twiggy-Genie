@@ -1,6 +1,10 @@
 # Twiggy Genie
 
+[**Open the live app**](https://twiggy-genie-b9wt.onrender.com/) &middot; [Health check](https://twiggy-genie-b9wt.onrender.com/healthz) &middot; [Connect an MCP client](#connect-an-mcp-client)
+
 Order from a simulated Indian food catalog in a browser or from an MCP client. Genie searches the same catalog, edits the same cart and uses the same checkout protections as external assistants. The seed contains 120 restaurants and 3,000 dishes across six cities. No money changes hands and no real food is dispatched.
+
+The demo runs on Render Free. The first visit after inactivity can take about a minute. Use a test profile because accounts and orders can reset when the service sleeps or restarts.
 
 ![Genie web app showing the chat shortcuts and live cart](docs/genie.png)
 
@@ -29,7 +33,7 @@ Copy `.env.example` to `.env` for custom settings. Server secrets stay out of th
 | GroqCloud | Set `GROQ_API_KEY` to a key from a [Free plan organization](https://console.groq.com/keys). The default model is `openai/gpt-oss-120b`. |
 | Deterministic smoke tests | Set `LLM_PROVIDER=rules`. This mode has no model inference and is labeled separately in reports. |
 
-Set `LLM_PROVIDER=ollama` or `LLM_PROVIDER=groq` to pin a provider. Groq calls send the current user message and a fixed classification prompt to the provider. Any personal information typed in a message may be sent with it. A model outage or rate limit produces an explicit error after bounded retries. The application never upgrades an account or silently switches providers. Verify the organization's [plan](https://console.groq.com/docs/billing-faqs) and [limits](https://console.groq.com/docs/rate-limits) before using a key. Paid organizations can incur charges. Groq was covered with mocked responses in this build. The measured live run used Ollama.
+Set `LLM_PROVIDER=ollama` or `LLM_PROVIDER=groq` to pin a provider. Groq calls send the current user message and a fixed classification prompt to the provider. Any personal information typed in a message may be sent with it. A model outage or rate limit produces an explicit error after bounded retries. The application never upgrades an account or silently switches providers. Verify the organization's [plan](https://console.groq.com/docs/billing-faqs) and [limits](https://console.groq.com/docs/rate-limits) before using a key. Paid organizations can incur charges. The hosted demo uses Groq. The automated tests use mocked Groq responses, and the published benchmark used Ollama.
 
 ### Data and storage
 
@@ -39,10 +43,12 @@ SQLite uses `data/twiggy.db` by default. Set `DB_PATH=data/smoke.db` in a separa
 
 ## Connect an MCP client
 
-Create a fresh evaluation account with the following PowerShell commands. The generated token lasts 24 hours. Treat it as a secret.
+All eight tools use the same Streamable HTTP endpoint and require a bearer token.
+
+Run these PowerShell commands to create a test account on the demo. For a local server, change `$base` to `http://127.0.0.1:3000` before running the commands. The token lasts 24 hours. Keep it private.
 
 ```powershell
-$base = 'http://127.0.0.1:3000'
+$base = 'https://twiggy-genie-b9wt.onrender.com'
 $body = @{ diet = 'veg'; allergens = @('peanut'); city = 'Bengaluru'; budget = 500 } | ConvertTo-Json
 $session = Invoke-RestMethod -Method Post -Uri "$base/api/eval/token" -ContentType 'application/json' -Body $body
 $env:TWIGGY_TOKEN = $session.token
@@ -50,7 +56,19 @@ $env:TWIGGY_TOKEN = $session.token
 
 The JSON response has the form `{"token":"…"}`. Accepted diets are `veg`, `jain`, `eggetarian` and `nonveg`. Supported cities are Bengaluru, Mumbai, Delhi, Hyderabad, Chennai and Pune. Supported allergens are `peanut`, `tree_nut`, `dairy`, `gluten`, `soy`, `egg` and `shellfish`.
 
-In MCP Inspector or another client that supports custom headers, use **Streamable HTTP**, URL `http://127.0.0.1:3000/mcp` and `Authorization: Bearer <token>`. Replace the placeholder with the returned token. Each token owns a separate cart and order history. For a quick connection check, run `npm run mcp:smoke` with the server running. Set `TWIGGY_URL` to change the base URL. The smoke client obtains its own token, discovers tools and searches without placing an order.
+In MCP Inspector or another MCP client, select **Streamable HTTP**. Use the endpoint for the server that issued your token and set the `Authorization` header to `Bearer <token>`. Replace `<token>` with the value of `$env:TWIGGY_TOKEN`. Each token has its own cart and order history.
+
+| Server | MCP endpoint |
+|---|---|
+| Render demo | `https://twiggy-genie-b9wt.onrender.com/mcp` |
+| Local | `http://127.0.0.1:3000/mcp` |
+
+To check the connection from the repository root after installing dependencies, run the following commands in the same PowerShell session. The smoke client gets its own token, lists all eight tools and searches without placing an order.
+
+```powershell
+$env:TWIGGY_URL = $base
+npm run mcp:smoke
+```
 
 | Tool | Example input |
 |---|---|
