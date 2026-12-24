@@ -341,6 +341,7 @@ export async function chat({ message, profile, state: prior, call, emit, history
         await call('add_to_cart', { ...limits, action: 'set', dish_id: item.dish_id, quantity: count })
         return await preview()
       }
+      const mildSwap = /\bmild\b/.test(text)
       const milder = /\b(less spicy|milder)\b/.test(text)
       if (milder && item.spice_level <= 0)
         return respond('refuse', 'That dish is already at the mildest spice level.')
@@ -351,13 +352,19 @@ export async function chat({ message, profile, state: prior, call, emit, history
         restaurant_id: cart.restaurant_id,
         ...filters,
         ...(replacement ? target(replacement) : {}),
-        ...(milder ? { max_spice: item.spice_level - 1 } : {}),
+        ...(milder ? { max_spice: item.spice_level - 1 } : mildSwap ? { max_spice: 2 } : {}),
         max_price: Math.floor(
           (Math.min(profile.budget, max_total ?? Infinity) - cart.total + item.price * item.quantity) /
             item.quantity,
         ),
       })
-      const match = rankDishes(menu.dishes, text).find((d) => d.id !== item.dish_id)
+      // "Paneer hata ke" excludes every paneer variant, including a milder one.
+      const removed = /\bhata\s*(ke|kar)\b/i.test(message)
+        ? text.match(/^swap (?:the )?(.+?) for /)?.[1]
+        : undefined
+      const match = rankDishes(menu.dishes, text).find(
+        (d) => d.id !== item.dish_id && !(removed && d.name.toLowerCase().includes(removed)),
+      )
       if (!match)
         return respond(
           'refuse',
@@ -380,7 +387,7 @@ export async function chat({ message, profile, state: prior, call, emit, history
       )
     const browse =
       explicitBrowse ||
-      (plan?.action === 'browse' && !/\b(order|add|get me|i want|chahiye|for two)\b/.test(text))
+      (plan?.action === 'browse' && !/\b(order|add|get me|i want|chahiye|bhej do|bhejo|for two)\b/.test(text))
     if (!specific && !explicitBrowse)
       return ask('What dish or cuisine are you in the mood for?', 'Kaunsi dish ya cuisine chahiye?')
     const { max_total, ...filters } = limits

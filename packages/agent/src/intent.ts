@@ -1,5 +1,7 @@
 import type { Diet, Cart, CartItem, Dish, Profile } from '../../contracts/src/index.js'
 import type { Plan } from './model.js'
+import { mealTime } from '../../contracts/src/meal.js'
+export { mealTime }
 
 export type Limits = {
   diet?: Diet
@@ -27,13 +29,14 @@ export function normalize(text: string) {
     .replace(/\bnon[ -]?vegetarian\b|\bnon[ -]veg\b/g, 'nonveg')
     .replace(/\bteekha\b|\btikha\b|\bteekhi\b/g, 'spicy')
     .replace(/\bkam spicy\b/g, 'less spicy')
+    .replace(/^(.+?)\s+hata\s*(?:ke|kar)\s+(.+?)(?:\s+(?:daal|dal|add)\s+do)?[!.?]*$/, 'swap $1 for $2')
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/[!.?]+$/, '')
 }
 
 export function isHinglish(text: string) {
-  return /\b(mujhe|chahiye|kuch|koi|bhai|dena|batao|bhejo|dikhao|karo|kar do|kardo|rakhna|bina|mat|nahi|nhi|rupees mein|ke andar|se kam|ek|haan|theek|mangao|khana|wala|wali|aaj|teekha|tikha)\b/i.test(
+  return /\b(mujhe|chahiye|kuch|koi|bhai|dena|batao|bhejo|bhej do|hata ke|daal do|make it do|dikhao|karo|kar do|kardo|rakhna|bina|mat|nahi|nhi|rupees mein|ke andar|se kam|ek|haan|theek|mangao|khana|wala|wali|aaj|teekha|tikha)\b/i.test(
     text,
   )
 }
@@ -164,7 +167,7 @@ export function target(text: string, plan?: Plan) {
     return { cuisine: cuisine === 'dessert' ? 'Desserts' : cuisine.replace(/\b\w/g, (c) => c.toUpperCase()) }
   const proposed = normalize(plan?.query || '')
     .replace(
-      /\b(veg|vegetarian|jain|eggetarian|spicy|light|tasty|hot|food|meal|dinner|breakfast|lunch|snack|something|healthy|a|the|nice|please|generic|mild|none|dish|dishes)\b/g,
+      /\b(veg|vegetarian|jain|eggetarian|spicy|light|tasty|hot|food|meal|dinner|breakfast|lunch|snack|something|healthy|a|the|nice|please|generic|mild|none|dish|dishes|kuch|bhai|bhej|do|chahiye|mujhe)\b/g,
       ' ',
     )
     .trim()
@@ -199,23 +202,6 @@ export function selectLine(text: string, cart: Cart): CartItem | undefined {
   )
   if (lines.length === 1) return lines[0]
   if (cart.items.length === 1 && /\b(it|this|that|item)\b/.test(name)) return cart.items[0]
-}
-
-export function mealTime() {
-  const hour = Number(
-    new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', hourCycle: 'h23' }).format(
-      new Date(),
-    ),
-  )
-  return hour >= 22 || hour < 5
-    ? 'late-night snack'
-    : hour >= 5 && hour < 11
-      ? 'breakfast'
-      : hour < 16 && hour >= 11
-        ? 'lunch'
-        : hour >= 16 && hour < 19
-          ? 'snack'
-          : 'dinner'
 }
 
 export function rankDishes(dishes: Dish[], text: string) {

@@ -172,8 +172,8 @@ export const tools = {
   },
   place_order: {
     description:
-      'Only after explicit user approval of the preview. If second_challenge is returned ask again and send both values after a separate approval.',
-    input: z.strictObject({ confirmation_id: id, second_challenge: id.optional() }),
+      'Only after explicit user approval of the preview. If second_challenge is returned ask again and send confirmation_id and second_challenge (alias: challenge) after a separate approval.',
+    input: z.strictObject({ confirmation_id: id, second_challenge: id.optional(), challenge: id.optional() }),
     output: z.object({
       order: order.optional(),
       second_challenge: id.optional(),

@@ -180,6 +180,7 @@ it('asks one question for a vague request even if the model proposed browsing', 
   expect(result.kind).toBe('clarify')
   expect(result.reply.match(/\?/g)).toHaveLength(1)
   expect(result.usage).toMatchObject({ provider: 'ollama', calls: 1, inputTokens: 55, outputTokens: 12 })
+  expect(calls).not.toContain('search_restaurants')
   expect(calls).not.toContain('add_to_cart')
 })
 

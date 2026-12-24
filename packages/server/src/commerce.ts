@@ -277,7 +277,12 @@ function checkout(user: string, p: Profile, input: Checkout) {
       db.prepare('UPDATE confirmations SET second_hash=? WHERE id_hash=?').run(digest(second_challenge), key)
       return { second_challenge, requires_reconfirmation: true, total: cart.total }
     }
-    if (!input.second_challenge || digest(input.second_challenge) !== row.second_hash)
+    const challenge = input.second_challenge ?? input.challenge
+    if (
+      !challenge ||
+      (input.challenge && input.challenge !== challenge) ||
+      digest(challenge) !== row.second_hash
+    )
       fail('SECOND_CHALLENGE_REQUIRED', 'This order exceeds ₹2,000. Obtain a second approval.')
   }
   const now = Date.now()

@@ -6,7 +6,7 @@ import {
   CircleCheck,
   CircleX,
   Clock3,
-  Flame,
+  Languages,
   Mic,
   MicOff,
   MoonStar,
@@ -16,6 +16,7 @@ import {
   Wallet,
 } from 'lucide-react'
 import type { Cart, Order } from '../../contracts/src/index.js'
+import { mealTime } from '../../contracts/src/meal.js'
 import { Receipt } from './Commerce'
 import { type Trace, type Choice, money } from './api'
 
@@ -55,28 +56,41 @@ export function Composer({ send, busy }: { send: (message: string) => void; busy
   function record() {
     if (!Recognition) return
     if (listening) {
-      recognition.current?.abort()
+      const active = recognition.current
+      recognition.current = null
+      setListening(false)
+      active?.abort()
       return
     }
-    const mic = new Recognition()
-    recognition.current = mic
-    mic.lang = 'en-IN'
-    mic.onend = () => setListening(false)
-    mic.onerror = (e) => {
-      if (e.error !== 'aborted') setHint('Voice unavailable. Check microphone permissions or type below.')
-      setListening(false)
-    }
-    mic.onresult = (event) => {
-      const transcript = event.results[0]?.[0]?.transcript ?? ''
-      setInput((current) => (current + ' ' + transcript).trim().slice(0, 1000))
-      setHint('Review your words, then press send.')
-      textarea.current?.focus()
-    }
     try {
+      const mic = new Recognition()
+      recognition.current = mic
+      mic.lang = 'en-IN'
+      mic.onend = () => {
+        if (recognition.current === mic) {
+          recognition.current = null
+          setListening(false)
+        }
+      }
+      mic.onerror = (e) => {
+        if (recognition.current !== mic) return
+        recognition.current = null
+        if (e.error !== 'aborted') setHint('Voice unavailable. Check microphone permissions or type below.')
+        setListening(false)
+      }
+      mic.onresult = (event) => {
+        if (recognition.current !== mic) return
+        const transcript = event.results[0]?.[0]?.transcript ?? ''
+        setInput((current) => (current + ' ' + transcript).trim().slice(0, 1000))
+        setHint('Review your words, then press send.')
+        textarea.current?.focus()
+      }
       setHint('')
-      mic.start()
       setListening(true)
+      mic.start()
     } catch {
+      recognition.current = null
+      setListening(false)
       setHint('Voice unavailable. Type your request instead.')
     }
   }
@@ -271,27 +285,26 @@ export function Welcome({
   send: (message: string) => void
   budget: number
 }) {
-  const hour = Number(
-    new Intl.DateTimeFormat('en-GB', {
-      hour: '2-digit',
-      timeZone: 'Asia/Kolkata',
-      hourCycle: 'h23',
-    }).format(),
-  )
-  const [meal, prompt] =
-    hour < 5 || hour >= 22
-      ? ['Late-night bite', 'Suggest a light late-night snack']
-      : hour < 11
-        ? ['Breakfast ideas', 'Suggest a South Indian breakfast']
-        : hour < 16
-          ? ['Lunch ideas', 'Suggest a light lunch']
-          : hour < 19
-            ? ['Tea time', 'Suggest a street food snack']
-            : ['Dinner ideas', 'Suggest a filling dinner']
+  const [windowName, setWindowName] = useState(mealTime)
+  useEffect(() => {
+    const timer = window.setInterval(() => setWindowName(mealTime()), 60_000)
+    return () => window.clearInterval(timer)
+  }, [])
+  const [meal, prompt] = {
+    'late-night snack': ['Late-night bite', 'Suggest a light late-night snack'],
+    breakfast: ['Breakfast ideas', 'Suggest a South Indian breakfast'],
+    lunch: ['Lunch ideas', 'Suggest a light lunch'],
+    snack: ['Tea time', 'Suggest a street food snack'],
+    dinner: ['Dinner ideas', 'Suggest a filling dinner'],
+  }[windowName]
   const usual = orders.find((o) => o.status !== 'CANCELLED')
   const suggestions = [
     { Icon: MoonStar, title: meal, prompt },
-    { Icon: Flame, title: 'Something spicy', prompt: 'Kuch spicy chahiye' },
+    {
+      Icon: Languages,
+      title: 'Try Hinglish',
+      prompt: 'bhai kuch spicy veg bhej do 300 ke andar, no peanuts',
+    },
     {
       Icon: Wallet,
       title: 'Under ' + money(Math.min(300, budget)),
